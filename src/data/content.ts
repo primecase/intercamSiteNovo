@@ -10,6 +10,8 @@ export const company = {
   emailCambio: 'cambio@intercam.com.br',
   ouvidoriaPhone: '0800 770-5422',
   linkedin: 'https://www.linkedin.com/company/intercam-corretora-de-c%C3%A2mbio-ltda/',
+  whatsapp: '5511952331266',
+  whatsappText: 'Olá! Vim pelo site da Intercam e gostaria de atendimento.',
   loginUrl: 'https://prd-ecommerce-int-web.primecase.com.br/Login',
   cadastroUrl: 'https://prd-ecommerce-int-web.primecase.com.br/Cadastro',
   playStore: 'https://play.google.com/store/apps/details?id=com.appintercam',
