@@ -7,6 +7,15 @@ export default function Navbar() {
   const [open, setOpen] = useState<number | null>(null) // grupo com mega menu aberto
   const [mobile, setMobile] = useState(false)
   const ref = useRef<HTMLElement>(null)
+  const timer = useRef<number | undefined>(undefined)
+  const show = (i: number) => {
+    window.clearTimeout(timer.current)
+    setOpen(i)
+  }
+  const hideSoon = () => {
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setOpen(null), 160)
+  }
 
   useEffect(() => {
     const onDown = (e: MouseEvent) => {
@@ -25,7 +34,7 @@ export default function Navbar() {
 
   return (
     <header className="nav-wrap" ref={ref}>
-      <div className="nav container" onMouseLeave={() => setOpen(null)}>
+      <div className="nav container" onMouseLeave={hideSoon}>
         <Link to="/" className="nav-logo" aria-label="Intercam – início">
           <img src="/img/logo.png" alt="Intercam" height={34} />
         </Link>
@@ -36,8 +45,8 @@ export default function Navbar() {
               key={g.label}
               className={`nav-item ${open === i ? 'is-active' : ''}`}
               aria-expanded={open === i}
-              onMouseEnter={() => setOpen(i)}
-              onClick={() => setOpen(i)}
+              onMouseEnter={() => show(i)}
+              onClick={() => show(i)}
             >
               {g.label}
               <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
@@ -62,24 +71,26 @@ export default function Navbar() {
         </div>
 
         {group && (
-          <div className="mega" role="menu" onMouseEnter={() => open !== null && setOpen(open)}>
-            <ul className="mega-list">
-              {group.items.map((it) => (
-                <li key={it.label}>
-                  <SmartLink to={it.to} external={it.external} className="mega-link">
-                    <strong>{it.label}</strong>
-                    {it.desc && <span>{it.desc}</span>}
+          <div className="mega" role="menu" onMouseEnter={() => show(open as number)}>
+            <div className="mega-panel" key={open}>
+              <ul className="mega-list">
+                {group.items.map((it) => (
+                  <li key={it.label}>
+                    <SmartLink to={it.to} external={it.external} className="mega-link">
+                      <strong>{it.label}</strong>
+                      {it.desc && <span>{it.desc}</span>}
+                    </SmartLink>
+                  </li>
+                ))}
+              </ul>
+              <div className="mega-promo" style={{ backgroundImage: `url(${group.promo.image})` }}>
+                <div className="mega-promo-body">
+                  <h4>{group.promo.title}</h4>
+                  <p>{group.promo.text}</p>
+                  <SmartLink to={group.promo.cta.to} className="btn btn-primary btn-sm">
+                    {group.promo.cta.label}
                   </SmartLink>
-                </li>
-              ))}
-            </ul>
-            <div className="mega-promo" style={{ backgroundImage: `url(${group.promo.image})` }}>
-              <div className="mega-promo-body">
-                <h4>{group.promo.title}</h4>
-                <p>{group.promo.text}</p>
-                <SmartLink to={group.promo.cta.to} className="btn btn-primary btn-sm">
-                  {group.promo.cta.label}
-                </SmartLink>
+                </div>
               </div>
             </div>
           </div>

@@ -63,8 +63,12 @@ p { margin: 0 0 1em; }
 .nav-burger { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
 .nav-burger span { display: block; width: 22px; height: 2px; background: var(--text); margin: 5px 0; }
 
-.mega { position: absolute; left: 0; right: 0; top: calc(100% + 8px); display: grid; grid-template-columns: 1.2fr 1fr; background: #1c1c22; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 30px 60px rgba(0, 0, 0, .5); }
-.mega::before { content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 12px; } /* ponte de hover */
+.mega { position: absolute; left: 0; right: 0; top: 100%; padding-top: 8px; }
+.mega-panel { display: grid; grid-template-columns: 1.2fr 1fr; background: #1c1c22; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 30px 60px rgba(0, 0, 0, .5); animation: megaIn .22s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes megaIn { from { opacity: 0; transform: translateY(-8px) scale(.985); } to { opacity: 1; transform: none; } }
+.mega-link { transition: background .15s, transform .15s; }
+.mega-link:hover { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .mega-panel { animation: none; } }
 .mega-list { list-style: none; margin: 0; padding: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; align-content: start; }
 .mega-link { display: block; padding: 14px 16px; border-radius: 12px; color: var(--text); }
 .mega-link:hover { background: var(--bg-3); text-decoration: none; }
