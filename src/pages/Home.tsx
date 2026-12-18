@@ -1,30 +1,34 @@
 import { Link } from 'react-router-dom'
 import { home } from '../data/content'
+import Vitrine from '../vitrine/Vitrine'
 
 export default function Home() {
   return (
     <>
       <section className="hero" style={{ backgroundImage: 'url(/img/fundo.png)' }}>
         <div className="container hero-inner">
-          <span className="pill">Desde 1943</span>
-          <h1>
-            {home.heroTitle[0]}
-            <br />
-            <em>{home.heroTitle[1]}</em>
-          </h1>
-          <p className="lead">{home.heroText}</p>
-          <div className="hero-cta">
-            <Link to="/cambio-turismo" className="btn btn-primary btn-lg">
-              Conheça o Câmbio Turismo
-            </Link>
-            <Link to="/sobre" className="btn btn-ghost btn-lg">
-              Nossa história
-            </Link>
+          <div className="hero-text">
+            <span className="pill">Desde 1943</span>
+            <h1>
+              {home.heroTitle[0]}
+              <br />
+              <em>{home.heroTitle[1]}</em>
+            </h1>
+            <p className="lead">{home.heroText}</p>
+            <div className="hero-cta">
+              <Link to="/cambio-turismo" className="btn btn-primary btn-lg">
+                Conheça o Câmbio Turismo
+              </Link>
+              <Link to="/sobre" className="btn btn-ghost btn-lg">
+                Nossa história
+              </Link>
+            </div>
+            <p className="fineprint">
+              Instituição autorizada pelo Banco Central do Brasil. Operações sujeitas a análise cadastral e às normas
+              cambiais.
+            </p>
           </div>
-          <p className="fineprint">
-            Instituição autorizada pelo Banco Central do Brasil. Operações sujeitas a análise cadastral e às normas
-            cambiais.
-          </p>
+          <Vitrine />
         </div>
       </section>
 
@@ -33,8 +37,8 @@ export default function Home() {
           <span className="eyebrow">Em breve</span>
           <h2>Nosso aplicativo e Loja Virtual</h2>
           <p>
-            Você poderá realizar suas operações de câmbio de forma online e segura, nas plataformas Android e iOS.
-            Por ora, disponível exclusivamente para clientes já cadastrados.
+            Você poderá realizar suas operações de câmbio de forma online e segura, nas plataformas Android e iOS. Por
+            ora, disponível exclusivamente para clientes já cadastrados.
           </p>
         </div>
         <img src="/img/app.jpg" alt="" />
