@@ -36,7 +36,7 @@ export default function Navbar() {
     <header className="nav-wrap" ref={ref}>
       <div className="nav container" onMouseLeave={hideSoon}>
         <Link to="/" className="nav-logo" aria-label="Intercam – início">
-          <img src="/img/logo.png" alt="Intercam" height={34} />
+          <img src="/img/logo.png" alt="Intercam" height={48} />
         </Link>
 
         <nav className={`nav-links ${mobile ? 'is-open' : ''}`} aria-label="Principal">

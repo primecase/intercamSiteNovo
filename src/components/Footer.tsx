@@ -9,7 +9,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer-grid">
         <div>
-          <img src="/img/logo.png" alt="Intercam" height={38} />
+          <img src="/img/logo.png" alt="Intercam" height={56} />
           <p className="footer-tag">{company.tagline}</p>
           <p className="muted">
             Telefone: <a href={company.phoneHref}>{company.phone}</a>

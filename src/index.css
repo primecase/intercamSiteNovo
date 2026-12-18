@@ -52,8 +52,8 @@ p { margin: 0 0 1em; }
 
 /* Navbar flutuante com mega menu */
 .nav-wrap { position: sticky; top: 0; z-index: 50; padding: 14px 0; background: linear-gradient(var(--bg) 40%, transparent); }
-.nav { position: relative; display: flex; align-items: center; gap: 28px; padding: 12px 24px; background: rgba(28, 28, 34, .92); border: 1px solid var(--line); border-radius: 22px; backdrop-filter: blur(12px); }
-.nav-logo img { height: 34px; width: auto; }
+.nav { position: relative; display: flex; align-items: center; gap: 28px; padding: 8px 24px; background: rgba(28, 28, 34, .92); border: 1px solid var(--line); border-radius: 22px; backdrop-filter: blur(12px); }
+.nav-logo img { height: 48px; width: auto; }
 .nav-links { display: flex; gap: 6px; flex: 1; }
 .nav-item { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; color: var(--text); font: inherit; padding: 8px 12px; border-radius: 10px; cursor: pointer; }
 .nav-item svg { transition: transform .2s; }
