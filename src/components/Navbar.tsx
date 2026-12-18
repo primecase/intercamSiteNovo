@@ -6,6 +6,7 @@ import SmartLink from './SmartLink'
 export default function Navbar() {
   const [open, setOpen] = useState<number | null>(null) // grupo com mega menu aberto
   const [mobile, setMobile] = useState(false)
+  const [grupoMobile, setGrupoMobile] = useState<number | null>(null)
   const ref = useRef<HTMLElement>(null)
   const timer = useRef<number | undefined>(undefined)
   const show = (i: number) => {
@@ -63,7 +64,12 @@ export default function Navbar() {
           <a href={company.cadastroUrl} className="btn btn-primary" target="_blank" rel="noopener noreferrer">
             Criar conta
           </a>
-          <button className="nav-burger" aria-label="Menu" onClick={() => setMobile((m) => !m)}>
+          <button
+            className={`nav-burger ${mobile ? 'is-open' : ''}`}
+            aria-label="Menu"
+            aria-expanded={mobile}
+            onClick={() => setMobile((m) => !m)}
+          >
             <span />
             <span />
             <span />
@@ -97,28 +103,44 @@ export default function Navbar() {
         )}
       </div>
 
-      {mobile && (
-        <div className="mobile-menu container">
-          <div className="mobile-cta">
-            <a href={company.loginUrl} className="btn btn-ghost" target="_blank" rel="noopener noreferrer">
-              Acessar conta
-            </a>
-            <a href={company.cadastroUrl} className="btn btn-primary" target="_blank" rel="noopener noreferrer">
-              Criar conta
-            </a>
+      <div className={`mobile-menu ${mobile ? 'is-open' : ''}`} aria-hidden={!mobile}>
+        <div className="mobile-inner">
+          <div className="mobile-panel container">
+            <div className="mobile-cta">
+              <a href={company.loginUrl} className="btn btn-ghost" target="_blank" rel="noopener noreferrer">
+                Acessar conta
+              </a>
+              <a href={company.cadastroUrl} className="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                Criar conta
+              </a>
+            </div>
+            {nav.map((g, i) => (
+              <div key={g.label} className={`mg ${grupoMobile === i ? 'is-open' : ''}`}>
+                <button
+                  type="button"
+                  className="mg-head"
+                  aria-expanded={grupoMobile === i}
+                  onClick={() => setGrupoMobile(grupoMobile === i ? null : i)}
+                >
+                  {g.label}
+                  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                    <path d="M2 4.5 6 8l4-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                  </svg>
+                </button>
+                <div className="mg-body">
+                  <div className="mg-inner">
+                    {g.items.map((it) => (
+                      <SmartLink key={it.label} to={it.to} external={it.external}>
+                        {it.label}
+                      </SmartLink>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
-          {nav.map((g) => (
-            <details key={g.label}>
-              <summary>{g.label}</summary>
-              {g.items.map((it) => (
-                <SmartLink key={it.label} to={it.to} external={it.external}>
-                  {it.label}
-                </SmartLink>
-              ))}
-            </details>
-          ))}
         </div>
-      )}
+      </div>
     </header>
   )
 }
