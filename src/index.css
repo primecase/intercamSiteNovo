@@ -208,3 +208,8 @@ p { margin: 0 0 1em; }
 .store small { display: block; font-size: .64rem; font-weight: 500; opacity: .85; }
 .social { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--bg-3); color: var(--text); transition: background .15s, color .15s; }
 .social:hover { background: var(--accent); color: var(--accent-ink); text-decoration: none; }
+
+.mobile-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 0; }
+.mobile-cta .btn { color: inherit; }
+.mobile-cta .btn-ghost { color: var(--accent); }
+.mobile-cta .btn-primary { color: var(--accent-ink); }

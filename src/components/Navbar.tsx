@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { nav } from '../data/content'
+import { company, nav } from '../data/content'
 import SmartLink from './SmartLink'
 
 export default function Navbar() {
@@ -57,12 +57,12 @@ export default function Navbar() {
         </nav>
 
         <div className="nav-actions">
-          <Link to="/canais" className="btn btn-ghost">
-            Fale conosco
-          </Link>
-          <Link to="/#app" className="btn btn-primary btn-app">
-            Baixe o app
-          </Link>
+          <a href={company.loginUrl} className="btn btn-ghost" target="_blank" rel="noopener noreferrer">
+            Acessar conta
+          </a>
+          <a href={company.cadastroUrl} className="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            Criar conta
+          </a>
           <button className="nav-burger" aria-label="Menu" onClick={() => setMobile((m) => !m)}>
             <span />
             <span />
@@ -99,6 +99,14 @@ export default function Navbar() {
 
       {mobile && (
         <div className="mobile-menu container">
+          <div className="mobile-cta">
+            <a href={company.loginUrl} className="btn btn-ghost" target="_blank" rel="noopener noreferrer">
+              Acessar conta
+            </a>
+            <a href={company.cadastroUrl} className="btn btn-primary" target="_blank" rel="noopener noreferrer">
+              Criar conta
+            </a>
+          </div>
           {nav.map((g) => (
             <details key={g.label}>
               <summary>{g.label}</summary>
