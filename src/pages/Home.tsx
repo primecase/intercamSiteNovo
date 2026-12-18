@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { home } from '../data/content'
+import StoreButtons from '../components/StoreButtons'
 import Vitrine from '../vitrine/Vitrine'
 
 export default function Home() {
@@ -32,14 +33,15 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="container band">
+      <section className="container band" id="app">
         <div>
-          <span className="eyebrow">Em breve</span>
-          <h2>Nosso aplicativo e Loja Virtual</h2>
+          <span className="eyebrow">Aplicativo Intercam</span>
+          <h2>Baixe o app e opere pelo celular</h2>
           <p>
-            Você poderá realizar suas operações de câmbio de forma online e segura, nas plataformas Android e iOS. Por
-            ora, disponível exclusivamente para clientes já cadastrados.
+            Realize suas operações de câmbio de forma online e segura, nas plataformas Android e iOS. Disponível para
+            clientes cadastrados na Intercam.
           </p>
+          <StoreButtons />
         </div>
         <img src="/img/app.jpg" alt="" />
       </section>

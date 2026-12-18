@@ -60,9 +60,9 @@ export default function Navbar() {
           <Link to="/canais" className="btn btn-ghost">
             Fale conosco
           </Link>
-          <span className="btn btn-primary btn-soon" title="Disponível em breve">
-            Câmbio online · em breve
-          </span>
+          <Link to="/#app" className="btn btn-primary btn-app">
+            Baixe o app
+          </Link>
           <button className="nav-burger" aria-label="Menu" onClick={() => setMobile((m) => !m)}>
             <span />
             <span />

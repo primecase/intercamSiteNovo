@@ -10,6 +10,8 @@ export const company = {
   emailCambio: 'cambio@intercam.com.br',
   ouvidoriaPhone: '0800 770-5422',
   linkedin: 'https://www.linkedin.com/company/intercam-corretora-de-c%C3%A2mbio-ltda/',
+  playStore: 'https://play.google.com/store/apps/details?id=com.appintercam',
+  appStore: 'https://apps.apple.com/br/app/intercam/id6743451045',
   bcb: 'https://www.bcb.gov.br/meubc/encontreinstituicao',
   ouvidoriaForm:
     'https://risc.advicetech.com.br/OUVIDORIA_FRONT/Paginas/RegistrarAtendimento/RegistrarAtendimento.aspx?CD_CHAVE=FAA30C07-25A6-40AE-A094-313906A86CD8',

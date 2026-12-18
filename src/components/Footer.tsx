@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { company, nav } from '../data/content'
 import SmartLink from './SmartLink'
+import StoreButtons, { LinkedinIcon } from './StoreButtons'
 
 const year = new Date().getFullYear()
 
@@ -16,11 +17,16 @@ export default function Footer() {
             <br />
             E-mail: <a href={`mailto:${company.emailDpo}`}>{company.emailDpo}</a>
           </p>
-          <p>
-            <a href={company.linkedin} target="_blank" rel="noopener noreferrer">
-              LinkedIn
-            </a>
-          </p>
+          <StoreButtons />
+          <a
+            className="social"
+            href={company.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn da Intercam"
+          >
+            <LinkedinIcon />
+          </a>
         </div>
         {nav.map((g) => (
           <div key={g.label}>
