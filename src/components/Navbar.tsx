@@ -1,0 +1,105 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { nav } from '../data/content'
+import SmartLink from './SmartLink'
+
+export default function Navbar() {
+  const [open, setOpen] = useState<number | null>(null) // grupo com mega menu aberto
+  const [mobile, setMobile] = useState(false)
+  const ref = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const onDown = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(null)
+    }
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(null)
+    document.addEventListener('mousedown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [])
+
+  const group = open !== null ? nav[open] : null
+
+  return (
+    <header className="nav-wrap" ref={ref}>
+      <div className="nav container" onMouseLeave={() => setOpen(null)}>
+        <Link to="/" className="nav-logo" aria-label="Intercam – início">
+          <img src="/img/logo.png" alt="Intercam" height={34} />
+        </Link>
+
+        <nav className={`nav-links ${mobile ? 'is-open' : ''}`} aria-label="Principal">
+          {nav.map((g, i) => (
+            <button
+              key={g.label}
+              className={`nav-item ${open === i ? 'is-active' : ''}`}
+              aria-expanded={open === i}
+              onMouseEnter={() => setOpen(i)}
+              onClick={() => setOpen(i)}
+            >
+              {g.label}
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M2 4.5 6 8l4-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+              </svg>
+            </button>
+          ))}
+        </nav>
+
+        <div className="nav-actions">
+          <Link to="/canais" className="btn btn-ghost">
+            Fale conosco
+          </Link>
+          <span className="btn btn-primary btn-soon" title="Disponível em breve">
+            Câmbio online · em breve
+          </span>
+          <button className="nav-burger" aria-label="Menu" onClick={() => setMobile((m) => !m)}>
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
+
+        {group && (
+          <div className="mega" role="menu" onMouseEnter={() => open !== null && setOpen(open)}>
+            <ul className="mega-list">
+              {group.items.map((it) => (
+                <li key={it.label}>
+                  <SmartLink to={it.to} external={it.external} className="mega-link">
+                    <strong>{it.label}</strong>
+                    {it.desc && <span>{it.desc}</span>}
+                  </SmartLink>
+                </li>
+              ))}
+            </ul>
+            <div className="mega-promo" style={{ backgroundImage: `url(${group.promo.image})` }}>
+              <div className="mega-promo-body">
+                <h4>{group.promo.title}</h4>
+                <p>{group.promo.text}</p>
+                <SmartLink to={group.promo.cta.to} className="btn btn-primary btn-sm">
+                  {group.promo.cta.label}
+                </SmartLink>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {mobile && (
+        <div className="mobile-menu container">
+          {nav.map((g) => (
+            <details key={g.label}>
+              <summary>{g.label}</summary>
+              {g.items.map((it) => (
+                <SmartLink key={it.label} to={it.to} external={it.external}>
+                  {it.label}
+                </SmartLink>
+              ))}
+            </details>
+          ))}
+        </div>
+      )}
+    </header>
+  )
+}
